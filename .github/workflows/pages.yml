@@ -1,0 +1,66 @@
+name: Deploy browser demo to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Assemble static site
+        run: |
+          set -euo pipefail
+          demo=examples/navigation_manipulation_demo
+          mkdir -p _site/demo
+          # The simulator fetches ../scenario.json, so keep the demo layout intact.
+          cp -r "$demo/romi_2d_sim" _site/demo/romi_2d_sim
+          cp "$demo/scenario.json" _site/demo/scenario.json
+          cp -r "$demo/sample_output" _site/demo/sample_output
+          cp -r docs/assets _site/assets
+          cat > _site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>RoMi Studio — browser demo</title>
+            <meta http-equiv="refresh" content="0; url=demo/romi_2d_sim/">
+            <link rel="canonical" href="demo/romi_2d_sim/">
+          </head>
+          <body>
+            <p>Redirecting to the <a href="demo/romi_2d_sim/">RoMi 2D navigation + manipulation simulator</a>…</p>
+          </body>
+          </html>
+          EOF
+          touch _site/.nojekyll
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

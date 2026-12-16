@@ -87,7 +87,9 @@ examples/navigation_manipulation_demo/run_smoke_demo.sh
 
 It generates a simulation stream, records an episode, replays it, emits non-authoritative `policy.proposed_action` samples, and writes a dataset report.
 
-Open the browser Studio demo locally:
+**Play it in your browser:** https://rsasaki0109.github.io/RoMi/ (GitHub Pages, no install).
+
+Or open the browser Studio demo locally:
 
 ```bash
 python3 -m http.server 8000 --bind 127.0.0.1 --directory examples/navigation_manipulation_demo
