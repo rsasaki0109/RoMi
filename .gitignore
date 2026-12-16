@@ -12,3 +12,4 @@ examples/lerobot_vla_eval/out/
 
 # Keep committed sample artifacts for the LeRobot VLA eval example
 !examples/lerobot_vla_eval/sample_output/*.jsonl
+_site/
