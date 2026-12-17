@@ -1,10 +1,16 @@
 # RoMi
 
 [![CI](https://github.com/rsasaki0109/RoMi/actions/workflows/ci.yml/badge.svg)](https://github.com/rsasaki0109/RoMi/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/%E2%96%B6%20Live%20demo-Play%20in%20your%20browser-2ea44f?style=for-the-badge)](https://rsasaki0109.github.io/RoMi/)
 
 **Physical AI-friendly robotics middleware for replay-first, inspectable, simulation-native robot runtimes.**
 
 Replay a robot episode, swap a policy, and inspect what changed before touching actuators.
+
+<p align="center">
+  <a href="https://rsasaki0109.github.io/RoMi/"><b>▶ Play the RoMi Studio simulator in your browser</b></a><br>
+  <sub>No install, no ROS2 — runs on GitHub Pages.</sub>
+</p>
 
 <p align="center">
   <a href="docs/assets/lerobot-vla-eval.gif">
